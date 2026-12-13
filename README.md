@@ -13,11 +13,14 @@
 
 </div>
 
----
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="NexaPlant MES — Live Operations Hub (3x2 Bento & SCADA Telemetry)" width="100%">
+</p>
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Visual Showcase](#visual-showcase)
 - [Core Modules & Features](#core-modules--features)
 - [Role-Based Access Control (RBAC)](#role-based-access-control-rbac)
 - [Database Architecture](#database-architecture-nexaplant_mes)
@@ -34,6 +37,18 @@
 **NexaPlant MES** is a full-stack Manufacturing Execution System designed for aerospace, EV, and precision shop-floor operations. It provides a 3×2 Bento KPI Operations Hub, live SVG telemetry charts, equipment fleet management, work order scheduling, ACID-safe shift production tracking, breakdown/downtime resolution, SQL-aggregated reports with CSV export, and role-based user administration.
 
 It runs locally on **XAMPP** with **zero external frameworks, CDNs, or paid services**.
+
+---
+
+## Visual Showcase
+
+| 3D Split-Panel Industrial Login | Work Orders & Progress Tracking |
+| :---: | :---: |
+| ![NexaPlant MES Login](docs/screenshots/login.png) | ![NexaPlant MES Work Orders](docs/screenshots/work-orders.png) |
+
+| SQL-Aggregated Reports & CSV Export |
+| :---: |
+| ![NexaPlant MES Analytics & CSV](docs/screenshots/reports.png) |
 
 ---
 
