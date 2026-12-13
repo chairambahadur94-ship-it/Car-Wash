@@ -1,0 +1,54 @@
+name: NexaPlant MES CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    name: PHP 8.2 & MariaDB Integration Tests
+    runs-on: ubuntu-latest
+
+    services:
+      mariadb:
+        image: mariadb:10.6
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_mysql, mbstring, curl
+
+      - name: PHP syntax check (all 31 PHP files)
+        run: |
+          find smartfactory -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Initialize MariaDB schema and seed data
+        run: |
+          mysql -h 127.0.0.1 -u root < smartfactory/database/schema.sql
+          mysql -h 127.0.0.1 -u root < smartfactory/database/seed.sql
+
+      - name: Start PHP built-in server & run full integration suite
+        run: |
+          php -S 127.0.0.1:8080 -t smartfactory > /tmp/php_server.log 2>&1 &
+          SERVER_PID=$!
+          sleep 2
+          php tests/ci_test.php http://127.0.0.1:8080
+          STATUS=$?
+          kill $SERVER_PID || true
+          exit $STATUS
