@@ -61,7 +61,7 @@ $flash = get_flash();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In — <?= e(APP_NAME) ?></title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233295FF'/%3E%3Cpath d='M6 24h20M8 24V12l5 4v-4l5 4V8h5v16' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-    <script>(function(){try{var t=localStorage.getItem('sf_theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();</script>
+    <script>(function(){try{var t=localStorage.getItem('sf_theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:'light';}catch(e){document.documentElement.dataset.theme='light';}})();</script>
     <link rel="stylesheet" href="<?= e(url('assets/css/styles.css')) ?>">
 </head>
 <body class="auth-body">
